@@ -1,0 +1,41 @@
+[package]
+name = "fold"
+version = "0.1.0"
+description = "Zero-read local-first desktop file organizer"
+authors = ["Fold Contributors"]
+edition = "2021"
+
+[lib]
+name = "fold_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "fold"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-autostart = "2"
+notify = "8"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+globset = "0.4"
+dirs = "6"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+thiserror = "2"
+url = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+window-vibrancy = "0.6"
+
+[dev-dependencies]
+tempfile = "3"

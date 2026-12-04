@@ -1,0 +1,132 @@
+@import "tailwindcss" source("..");
+@source not "../../src-tauri";
+@source not "../../dist";
+
+:root {
+  --fold-surface: rgba(22, 22, 24, 0.88);
+  --fold-footer: rgba(14, 14, 16, 0.56);
+  --fold-border: rgba(255, 255, 255, 0.11);
+  --fold-divider: rgba(255, 255, 255, 0.08);
+  --fold-highlight: rgba(255, 255, 255, 0.08);
+  --fold-pill: rgba(255, 255, 255, 0.06);
+  --fold-pill-hover: rgba(255, 255, 255, 0.11);
+  --fold-text: rgba(245, 245, 247, 0.96);
+  --fold-text-muted: rgba(235, 235, 245, 0.56);
+  --fold-text-dim: rgba(235, 235, 245, 0.36);
+  --fold-accent: #0a84ff;
+  --fold-accent-soft: rgba(10, 132, 255, 0.18);
+  --fold-settings-bg: #1c1c1e;
+  --fold-settings-card: rgba(44, 44, 46, 0.68);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --fold-surface: rgba(248, 248, 250, 0.90);
+    --fold-footer: rgba(236, 236, 240, 0.68);
+    --fold-border: rgba(0, 0, 0, 0.09);
+    --fold-divider: rgba(0, 0, 0, 0.07);
+    --fold-highlight: rgba(255, 255, 255, 0.65);
+    --fold-pill: rgba(0, 0, 0, 0.045);
+    --fold-pill-hover: rgba(0, 0, 0, 0.08);
+    --fold-text: rgba(28, 28, 30, 0.96);
+    --fold-text-muted: rgba(60, 60, 67, 0.64);
+    --fold-text-dim: rgba(60, 60, 67, 0.42);
+    --fold-accent: #007aff;
+    --fold-accent-soft: rgba(0, 122, 255, 0.14);
+    --fold-settings-bg: #f2f2f7;
+    --fold-settings-card: rgba(255, 255, 255, 0.86);
+  }
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: var(--fold-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-path {
+  font-family: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.spotlight-shell {
+  width: 390px;
+  min-height: 132px;
+  background: var(--fold-surface);
+  border: 1px solid var(--fold-border);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 var(--fold-highlight);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  animation: spotlight-in 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes spotlight-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+  height: 2px;
+  width: 100%;
+  background: var(--fold-divider);
+}
+
+.shimmer-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, var(--fold-accent), transparent);
+  animation: shimmer-sweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  background: var(--fold-pill);
+  border: 1px solid var(--fold-border);
+  color: var(--fold-text-muted);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
